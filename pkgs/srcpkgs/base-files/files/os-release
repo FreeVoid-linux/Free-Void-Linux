@@ -1,0 +1,8 @@
+NAME="FreeVoid"
+ID="freevoid"
+ID_LIKE="void"
+PRETTY_NAME="FreeVoid"
+LOGO="freevoid-logo"
+ANSI_COLOR="0;38;2;255;102;0"
+
+DISTRIB_ID="freevoid"

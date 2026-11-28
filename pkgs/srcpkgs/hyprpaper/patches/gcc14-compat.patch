@@ -1,0 +1,17 @@
+diff -ruN a/src/config/WallpaperMatcher.cpp b/src/config/WallpaperMatcher.cpp
+--- a/src/config/WallpaperMatcher.cpp	2026-11-01 20:10:06.000000000 +0200
++++ b/src/config/WallpaperMatcher.cpp	2026-11-28 20:36:56.278498218 +0200
+@@ -1,3 +1,4 @@
++#include <ranges>
+ #include "WallpaperMatcher.hpp"
+ 
+ #include <algorithm>
+@@ -26,7 +27,7 @@
+     }
+ 
+     std::erase_if(m_settings, [&s](const auto& e) { return std::ranges::any_of(s, [&e](const auto& el) { return el.monitor == e.monitor; }); });
+-    m_settings.append_range(std::move(s));
++    { auto&& _fv_r = (std::move(s)); m_settings.insert(m_settings.end(), std::ranges::begin(_fv_r), std::ranges::end(_fv_r)); }
+     recalcStates();
+ }
+ 

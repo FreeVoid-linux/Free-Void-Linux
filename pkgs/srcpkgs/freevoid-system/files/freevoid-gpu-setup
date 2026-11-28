@@ -1,0 +1,30 @@
+#!/bin/sh
+# freevoid-gpu-setup: detect an NVIDIA GPU and install the matching proprietary driver.
+#   freevoid-gpu-setup [--root DIR] [--dry-run]
+# Used by the installer (with --root /tmp/calamares-root) and usable on an installed system.
+ROOT=/; DRY=
+while [ $# -gt 0 ]; do case "$1" in --root) ROOT=$2; shift;; --dry-run) DRY=1;; esac; shift; done
+
+gpus=$(lspci -mm 2>/dev/null | grep -Ei '"(VGA compatible controller|3D controller|Display controller)"' | grep -i nvidia)
+if [ -z "$gpus" ]; then echo "freevoid-gpu-setup: no NVIDIA GPU found; open-source Mesa drivers are already installed."; exit 0; fi
+echo "freevoid-gpu-setup: found NVIDIA GPU(s):"; echo "$gpus" | sed 's/^/  /'
+
+# pick the driver branch by GPU generation (newest driver supports Turing / GTX 16xx and newer)
+if echo "$gpus" | grep -Eqi 'GTX (9[0-9]{2}|10[0-9]{2}|750|745)|GT 10[0-9]{2}|TITAN (X|Xp|V)|Quadro (M|P|GV)[0-9]|Tesla (M|P|V)[0-9]'; then
+  pkgs="nvidia580 nvidia580-libs-32bit"
+elif echo "$gpus" | grep -Eqi 'GTX (6[0-9]{2}|7[0-9]{2})|GT (6|7)[0-9]{2}|Quadro K[0-9]|Tesla K[0-9]|TITAN( Black| Z)?"'; then
+  pkgs="nvidia470 nvidia470-libs-32bit"
+else
+  pkgs="nvidia nvidia-libs-32bit"
+fi
+echo "freevoid-gpu-setup: installing: $pkgs"
+[ -n "$DRY" ] && exit 0
+REPO=""
+[ -d /run/initramfs/live/freevoid-repo ] && REPO="--repository=/run/initramfs/live/freevoid-repo"
+xbps-install -y -r "$ROOT" $REPO $pkgs || { echo "freevoid-gpu-setup: driver install failed (check network / repos)"; exit 1; }
+
+# nvidia-drm modesetting + early KMS so Hyprland gets a proper DRM device
+mkdir -p "$ROOT/etc/modprobe.d" "$ROOT/etc/dracut.conf.d"
+echo "options nvidia_drm modeset=1 fbdev=1" > "$ROOT/etc/modprobe.d/freevoid-nvidia.conf"
+echo 'force_drivers+=" nvidia nvidia_modeset nvidia_uvm nvidia_drm "' > "$ROOT/etc/dracut.conf.d/freevoid-nvidia.conf"
+echo "freevoid-gpu-setup: done"

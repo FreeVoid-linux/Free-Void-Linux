@@ -1,0 +1,13 @@
+#!/bin/sh
+# Launch the FreeVoid installer (Calamares) as root inside the Wayland session.
+# First mount the pristine live image (not the running live session) read-only at
+# /run/freevoid-base; Calamares' unpackfs copies the new system from there.
+sudo sh -c '
+  B=/run/freevoid-base
+  mountpoint -q $B && exit 0
+  mkdir -p $B
+  if [ -d /run/rootfsbase/usr ]; then mount --bind -o ro /run/rootfsbase $B
+  elif [ -e /dev/mapper/live-base ]; then mount -o ro,noload /dev/mapper/live-base $B
+  else echo "freevoid-installer: cannot find the live base image" >&2; exit 1; fi'
+exec sudo -E env WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+	QT_QPA_PLATFORM=wayland calamares "$@"

@@ -1,0 +1,32 @@
+---
+componentName: freevoid
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1024px,640px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName:         FreeVoid
+    shortProductName:    FreeVoid
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       FreeVoid
+    shortVersionedName:  FreeVoid
+    bootloaderEntryName: FreeVoid
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+slideshow:               "show.qml"
+slideshowAPI:            2
+style:
+    SidebarBackground:        "#14161c"
+    SidebarText:              "#e6e6e6"
+    SidebarTextCurrent:       "#ffffff"
+    SidebarBackgroundCurrent: "#ff6600"

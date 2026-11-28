@@ -1,0 +1,17 @@
+# Template file for 'hyprgraphics'
+pkgname=hyprgraphics
+version=0.7.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="hyprutils libdrm-devel cairo-devel file-devel libjpeg-turbo-devel libjxl-devel libpng-devel librsvg-devel libwebp-devel pango-devel pixman-devel libglvnd-devel"
+short_desc="Hyprland graphics and resource utilities"
+maintainer="FreeVoid <freevoid@localhost>"
+license="LGPL-3.0-only"
+homepage="https://github.com/hyprwm/hyprgraphics"
+distfiles="https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v${version}.tar.gz"
+checksum=fea19225b0bf46912e8a78f3ab35aa1680f5517c6c207b997ac4b4f088de1a02
+
+post_install() {
+	[ -f LICENSE ] && vlicense LICENSE || true
+}

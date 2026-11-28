@@ -1,0 +1,17 @@
+# FreeVoid system setup (runs after install/upgrade of freevoid-system)
+case "${ACTION}" in
+post)
+	# PipeWire: start WirePlumber and the PulseAudio server with pipewire (Void docs)
+	mkdir -p etc/pipewire/pipewire.conf.d etc/alsa/conf.d
+	ln -sf /usr/share/examples/wireplumber/10-wireplumber.conf etc/pipewire/pipewire.conf.d/
+	ln -sf /usr/share/examples/pipewire/20-pipewire-pulse.conf etc/pipewire/pipewire.conf.d/
+	ln -sf /usr/share/alsa/alsa.conf.d/50-pipewire.conf etc/alsa/conf.d/
+	ln -sf /usr/share/alsa/alsa.conf.d/99-pipewire-default.conf etc/alsa/conf.d/
+	# login screen: install FreeVoid greetd config unless the admin changed it
+	if [ -d etc/greetd ] && ! grep -q "FreeVoid" etc/greetd/config.toml 2>/dev/null && [ ! -e etc/greetd/.freevoid-custom ]; then
+		cp usr/share/freevoid/greetd.toml etc/greetd/config.toml
+	fi
+	# gamemode group for the GameMode daemon
+	getent group gamemode >/dev/null 2>&1 || groupadd -r gamemode 2>/dev/null || true
+	;;
+esac

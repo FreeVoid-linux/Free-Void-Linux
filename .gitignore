@@ -1,0 +1,21 @@
+# NEVER publish the private signing key
+keys/freevoid-private.pem
+*.pem
+!keys/freevoid-public.pem
+
+# upstream checkouts and tools (re-created by the build steps in README)
+void-packages/
+void-mklive/
+upstream/
+tools/
+
+# build outputs
+pkgs/logs/
+iso/out/
+iso/cache/
+iso/extra/
+iso/gpu-root/
+iso/logs/
+iso/test/
+*.iso
+*.xbps

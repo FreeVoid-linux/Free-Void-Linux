@@ -1,0 +1,19 @@
+# Template file for 'hyprshot'
+pkgname=hyprshot
+version=1.3.0
+revision=1
+short_desc="Utility to easily take screenshots in Hyprland"
+maintainer="FreeVoid <freevoid@localhost>"
+license="GPL-3.0-only"
+homepage="https://github.com/Gustash/Hyprshot"
+distfiles="https://github.com/Gustash/Hyprshot/archive/refs/tags/1.3.0.tar.gz"
+checksum=315bdbe66ee473d811b9af8447bd32124e84d873396ef8ab5ac3f040294f6739
+
+depends="hyprland jq grim slurp wl-clipboard libnotify"
+do_install() {
+	vbin hyprshot
+}
+
+post_install() {
+	[ -f LICENSE ] && vlicense LICENSE || true
+}

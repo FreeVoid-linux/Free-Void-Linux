@@ -1,0 +1,5 @@
+#!/bin/sh
+# start whichever polkit agent is installed
+for a in /usr/libexec/hyprpolkitagent /usr/lib/hyprpolkitagent/hyprpolkitagent /usr/libexec/polkit-gnome-authentication-agent-1; do
+  [ -x "$a" ] && exec "$a"
+done

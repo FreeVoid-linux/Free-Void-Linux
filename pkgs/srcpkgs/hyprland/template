@@ -1,0 +1,43 @@
+# Template file for 'hyprland'
+pkgname=hyprland
+version=0.57.2
+revision=1
+build_style=cmake
+configure_args="-DNO_SYSTEMD=ON -DNO_UWSM=ON -DNO_HYPRPM=OFF -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release"
+hostmakedepends="pkg-config hyprwayland-scanner cmake ninja git jq glslang python3 cpio"
+makedepends="aquamarine hyprcursor hyprgraphics hyprlang hyprutils hyprwire hyprland-protocols glaze
+ cairo-devel pango-devel pixman-devel libdrm-devel libgbm-devel libglvnd-devel libinput-devel libei-devel
+ libxkbcommon-devel libuuid-devel wayland-devel wayland-protocols glib-devel re2-devel muparser-devel
+ lcms2-devel libcanberra-devel lua55-devel glslang-devel SPIRV-Tools-devel readline-devel tomlplusplus-devel libXcursor-devel
+ libpng-devel libjpeg-turbo-devel libwebp-devel librsvg-devel file-devel libjxl-devel libzip-devel
+ libdisplay-info-devel libseat-devel MesaLib-devel eudev-libudev-devel libffi-devel pugixml-devel hwids
+ libxcb-devel xcb-util-errors-devel xcb-util-renderutil-devel xcb-util-wm-devel xcb-util-image-devel
+ xcb-util-keysyms-devel libXcomposite-devel libXfixes-devel libXrender-devel"
+depends="xorg-server-xwayland hyprland-protocols"
+short_desc="Dynamic tiling Wayland compositor that doesn't sacrifice on its looks"
+maintainer="FreeVoid <freevoid@localhost>"
+license="BSD-3-Clause"
+homepage="https://hyprland.org/"
+distfiles="https://github.com/hyprwm/Hyprland/releases/download/v${version}/source-v${version}.tar.gz"
+checksum=34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d
+wrksrc="hyprland-source"
+
+pre_configure() {
+	# GCC 14 compat header for C++26 library features (see files/gcc14-compat.hpp)
+	cp ${FILESDIR}/gcc14-compat.hpp ${wrksrc}/gcc14-compat.hpp
+	export CXXFLAGS="${CXXFLAGS} -include ${wrksrc}/gcc14-compat.hpp"
+
+	# GCC 14 has no #embed: inline the example config as a byte list instead
+	python3 - <<'PY'
+import pathlib
+h = pathlib.Path("src/config/lua/DefaultConfig.hpp")
+data = pathlib.Path("example/hyprland.lua").read_bytes()
+h.write_text(h.read_text().replace('#embed "../../../example/hyprland.lua"', ",".join(str(b) for b in data)))
+PY
+	# GCC 14: explicit conversion in a ?: expression
+	sed -i 's|return m_connection ? \*m_connection : nullptr;|return m_connection ? static_cast<xcb_connection_t*>(*m_connection) : nullptr;|' src/xwayland/XWM.hpp
+}
+
+post_install() {
+	vlicense LICENSE
+}

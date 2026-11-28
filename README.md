@@ -1,0 +1,81 @@
+<p align="center"><img src="branding/freevoid-logo.png" width="260" alt="FreeVoid logo"></p>
+
+# FreeVoid
+
+A minimal, gaming-focused Linux distribution based on **Void Linux** (glibc, runit),
+with the **zen kernel** and a ready-to-use **Hyprland** desktop.
+
+## What you get
+
+- **Linux 7.3 zen kernel** (low-latency desktop/gaming tuning)
+- **Hyprland 0.57** with the Hyprland-Simple-Setup look (Waybar, wofi, swaync, hyprlock)
+- **Gaming ready:** Steam, GameMode, MangoHud, Heroic Games Launcher, Sober + Voidstrap (Roblox)
+- **Apps:** Firefox, kitty, VLC, Thunar
+- **Automatic NVIDIA driver setup:** the installer detects your GPU and installs the right driver
+  (RTX/GTX 16xx and newer, GTX 9xx/10xx, or GTX 6xx/7xx), even offline
+- **Graphical installer** (Calamares) that opens automatically when the live ISO boots
+- Gaming tweaks: `vm.max_map_count` like SteamOS, low swappiness, no split-lock slowdown
+
+## Trying it
+
+1. Download the ISO (see Releases) and write it to a USB stick (8 GB+), for example with
+   [Ventoy](https://www.ventoy.net), Fedora Media Writer, or
+   `sudo dd if=FreeVoid-*.iso of=/dev/sdX bs=4M status=progress oflag=sync`.
+2. Boot it (UEFI). It logs straight into Hyprland and opens the installer.
+3. Live session password (if ever asked): `freevoid`.
+
+> ⚠️ Early test release. Installing erases the disk you pick; try it in a VM or on a spare drive first.
+
+### Default shortcuts
+
+| Keys | Action |
+|---|---|
+| Super + Space | App menu |
+| Ctrl + Y | Terminal (kitty) |
+| Super + F | Firefox |
+| Super + E | File manager |
+
+## Building it yourself
+
+FreeVoid is built from a Void Linux host or any Linux with user namespaces
+(it was developed on Arch/CachyOS).
+
+```sh
+# 1. tools + upstream trees
+mkdir -p tools/xbps-static && curl -L https://repo-default.voidlinux.org/static/xbps-static-latest.x86_64-musl.tar.xz | tar -xJ -C tools/xbps-static
+git clone https://github.com/void-linux/void-packages.git
+git clone https://github.com/void-linux/void-mklive.git
+git -C void-mklive checkout $(cat iso/mklive-base-commit.txt) && git -C void-mklive apply --binary ../iso/mklive-freevoid.patch
+(cd void-packages && PATH=../tools/xbps-static/usr/bin:$PATH ./xbps-src binary-bootstrap)
+
+# 2. packages (order matters), see pkgs/build.sh
+cd pkgs && ./build.sh hyprutils hyprlang hyprwayland-scanner hyprland-protocols hyprwire glaze \
+  aquamarine hyprcursor hyprgraphics hyprland hyprtoolkit hyprland-guiutils hyprlock hypridle \
+  hyprpaper xdg-desktop-portal-hyprland hyprland-qt-support hyprpolkitagent hyprpicker hyprshot \
+  linux-zen calamares base-files freevoid-system freevoid-hyprland-config freevoid-installer freevoid-base
+
+# 3. ISO (needs root)
+sudo ../iso/build-iso.sh
+```
+
+`pkgs/build.sh` signs the repository with `keys/freevoid-private.pem` if it exists
+(generate your own: `openssl genrsa -out keys/freevoid-private.pem 4096`; keep it private).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `pkgs/srcpkgs/` | xbps-src templates for every FreeVoid package |
+| `pkgs/common/freevoid/` | GCC 14 compatibility header (Void ships GCC 14; Hyprland targets GCC 15) |
+| `iso/` | ISO build script, Flatpak post-setup, void-mklive patch |
+| `branding/` | Logo, fastfetch logo and config |
+
+## Credits
+
+- [Void Linux](https://voidlinux.org) and void-mklive (BSD-2-Clause)
+- [Hyprland](https://hyprland.org) and the hyprwm ecosystem (BSD-3-Clause / LGPL-3.0)
+- Desktop config based on [Hyprland-Simple-Setup](https://github.com/Firstp1ck/Hyprland-Simple-Setup) by Firstp1ck (GPL-3.0)
+- [zen-kernel](https://github.com/zen-kernel/zen-kernel) (GPL-2.0)
+- [Calamares](https://calamares.io) (GPL-3.0), [Heroic](https://heroicgameslauncher.com), [Sober](https://sober.vinegarhq.org), [Voidstrap](https://github.com/KloBraticc/Voidstrap)
+
+FreeVoid's own scripts and configuration: GPL-3.0.

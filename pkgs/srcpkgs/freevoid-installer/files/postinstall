@@ -1,0 +1,40 @@
+#!/bin/sh
+# FreeVoid post-install: runs inside the freshly installed system (Calamares shellprocess).
+set -x
+
+# 1. runit services for the desktop
+for s in dbus polkitd NetworkManager bluetoothd greetd; do  # elogind is started by D-Bus activation
+	[ -d /etc/sv/$s ] && ln -sfn /etc/sv/$s /etc/runit/runsvdir/default/$s
+done
+# NetworkManager replaces dhcpcd/wpa_supplicant services if present
+rm -f /etc/runit/runsvdir/default/dhcpcd /etc/runit/runsvdir/default/wpa_supplicant
+
+# 2. login screen (live autologin config is not part of the copied image, but be safe)
+cp /usr/share/freevoid/greetd.toml /etc/greetd/config.toml
+rm -f /etc/freevoid-live /etc/sudoers.d/99-void-live
+
+# 3. locale: Calamares writes /etc/locale.conf; Void generates locales from /etc/default/libc-locales
+LANG_SEL=$(sed -n 's/^LANG=//p' /etc/locale.conf 2>/dev/null | tr -d '"')
+if [ -n "$LANG_SEL" ] && [ -f /etc/default/libc-locales ]; then
+	sed -i "s/^#\(${LANG_SEL} \)/\1/" /etc/default/libc-locales
+	xbps-reconfigure -f glibc-locales
+fi
+
+# 4. console keymap: Calamares writes /etc/vconsole.conf; Void reads KEYMAP from /etc/rc.conf
+KM=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d '"')
+[ -n "$KM" ] && { sed -i '/^#\?KEYMAP=/d' /etc/rc.conf; echo "KEYMAP=$KM" >> /etc/rc.conf; }
+
+# 5. the installer is not needed on the installed system
+#    (no -R: its dependencies include GRUB, which the bootloader step still needs)
+xbps-remove -y calamares freevoid-installer || true
+
+# 6. boot menu name + start the login screen only once D-Bus is up
+[ -f /etc/default/grub ] && sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="FreeVoid"/' /etc/default/grub
+grep -q '^GRUB_DISTRIBUTOR=' /etc/default/grub 2>/dev/null || echo 'GRUB_DISTRIBUTOR="FreeVoid"' >> /etc/default/grub
+if [ -f /etc/sv/greetd/run ] && ! grep -q "sv check dbus" /etc/sv/greetd/run; then
+	sed -i '2i sv check dbus >/dev/null || exit 1' /etc/sv/greetd/run
+fi
+
+# 7. rebuild initramfs + kernel hooks (dracut, dkms) for the installed hardware
+xbps-reconfigure -f linux-zen
+exit 0

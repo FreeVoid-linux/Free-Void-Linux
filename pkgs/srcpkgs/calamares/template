@@ -1,0 +1,21 @@
+# Template file for 'calamares'
+pkgname=calamares
+version=3.3.14
+revision=1
+build_style=cmake
+configure_args="-DWITH_QT6=ON -DWITH_PYBIND11=ON -DWITH_QML=ON -DBUILD_TESTING=OFF -DBUILD_SCHEMA_TESTING=OFF
+ -DINSTALL_CONFIG=OFF -DBUILD_CRASH_REPORTING=OFF
+ -DSKIP_MODULES='webview tracking plasmalnf services-systemd initcpio initcpiocfg mkinitfs zfs zfshostid interactiveterminal packagechooserq'"
+hostmakedepends="pkg-config extra-cmake-modules qt6-tools qt6-base qt6-declarative gettext python3"
+makedepends="qt6-base-devel qt6-declarative-devel qt6-svg-devel qt6-tools-devel kpmcore-devel
+ kf6-kcoreaddons-devel kf6-ki18n-devel kf6-kwidgetsaddons-devel kf6-kconfig-devel kf6-kdbusaddons-devel
+ kf6-kparts-devel polkit-qt6-devel yaml-cpp-devel boost-devel libpwquality-devel python3-devel
+ libatasmart-devel libxcrypt-devel AppStream-devel"
+depends="kpmcore squashfs-tools rsync parted gptfdisk cryptsetup os-prober dracut grub grub-x86_64-efi
+ efibootmgr python3-yaml python3-jsonschema qt6-svg qt6-declarative"
+short_desc="Distribution-independent graphical installer framework"
+maintainer="FreeVoid <freevoid@localhost>"
+license="GPL-3.0-or-later"
+homepage="https://calamares.io"
+distfiles="https://github.com/calamares/calamares/releases/download/v${version}/calamares-${version}.tar.gz"
+checksum=5547f80db067dea923ae693ba6bb88eb2b2eeac1da3ebec42fce453e31c290c0

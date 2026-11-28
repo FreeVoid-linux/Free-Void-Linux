@@ -1,0 +1,19 @@
+# Template file for 'hyprpolkitagent'
+pkgname=hyprpolkitagent
+version=0.2.0
+revision=1
+build_style=cmake
+# GCC 14 compat for C++26 library features
+CXXFLAGS="-include /void-packages/common/freevoid/gcc14-compat.hpp"
+hostmakedepends="pkg-config qt6-base qt6-declarative"
+makedepends="libxkbcommon-devel abseil-cpp-devel iniparser-devel glib-devel libpng-devel libjpeg-turbo-devel libwebp-devel librsvg-devel file-devel libjxl-devel libdrm-devel pixman-devel cairo-devel pango-devel libglvnd-devel libdisplay-info-devel libseat-devel libinput-devel MesaLib-devel libgbm-devel eudev-libudev-devel hwids libffi-devel pugixml-devel wayland-devel wayland-protocols hyprutils hyprgraphics hyprtoolkit hyprland-qt-support polkit-qt6-devel qt6-base-devel qt6-declarative-devel sdbus-c++-devel"
+short_desc="Polkit authentication agent for Hyprland"
+maintainer="FreeVoid <freevoid@localhost>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprpolkitagent"
+distfiles="https://github.com/hyprwm/hyprpolkitagent/archive/refs/tags/v${version}.tar.gz"
+checksum=dcb1147e28efe03f308513f9dad69ab54e3cb9eca38795c4498d968b4f5ec602
+
+post_install() {
+	[ -f LICENSE ] && vlicense LICENSE || true
+}

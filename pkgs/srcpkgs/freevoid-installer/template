@@ -1,0 +1,17 @@
+# Template file for 'freevoid-installer'
+pkgname=freevoid-installer
+version=1.0
+revision=4
+depends="calamares freevoid-system sudo"
+short_desc="FreeVoid graphical installer configuration (Calamares)"
+maintainer="FreeVoid <freevoid@localhost>"
+license="GPL-3.0-or-later"
+homepage="https://example.invalid/freevoid"
+
+do_install() {
+	vmkdir etc/calamares
+	cp -a ${FILESDIR}/calamares/. ${DESTDIR}/etc/calamares/
+	vbin ${FILESDIR}/freevoid-installer
+	vinstall ${FILESDIR}/postinstall 755 usr/libexec/freevoid
+	vinstall ${FILESDIR}/freevoid-installer.desktop 644 usr/share/applications
+}

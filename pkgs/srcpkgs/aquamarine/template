@@ -1,0 +1,17 @@
+# Template file for 'aquamarine'
+pkgname=aquamarine
+version=0.16.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config hyprwayland-scanner"
+makedepends="hyprutils hyprwayland-scanner hwids libdisplay-info-devel libinput-devel libseat-devel MesaLib-devel libgbm-devel libdrm-devel libglvnd-devel eudev-libudev-devel pixman-devel wayland-devel wayland-protocols"
+short_desc="Very light linux rendering backend library"
+maintainer="FreeVoid <freevoid@localhost>"
+license="LGPL-3.0-only"
+homepage="https://github.com/hyprwm/aquamarine"
+distfiles="https://github.com/hyprwm/aquamarine/archive/refs/tags/v${version}.tar.gz"
+checksum=42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c
+
+post_install() {
+	[ -f LICENSE ] && vlicense LICENSE || true
+}

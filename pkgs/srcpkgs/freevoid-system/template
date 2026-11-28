@@ -1,0 +1,20 @@
+# Template file for 'freevoid-system'
+pkgname=freevoid-system
+version=1.0
+revision=1
+depends="pciutils"
+short_desc="FreeVoid system integration: branding, GPU driver setup, gaming defaults"
+maintainer="FreeVoid <freevoid@localhost>"
+license="GPL-3.0-or-later"
+homepage="https://example.invalid/freevoid"
+
+do_install() {
+	vinstall ${FILESDIR}/freevoid-logo.png 644 usr/share/freevoid
+	vinstall ${FILESDIR}/freevoid-ascii.txt 644 usr/share/freevoid
+	vinstall ${FILESDIR}/freevoid-logo.png 644 usr/share/pixmaps freevoid-logo.png
+	vinstall ${FILESDIR}/fastfetch.jsonc 644 etc/xdg/fastfetch config.jsonc
+	vbin ${FILESDIR}/freevoid-gpu-setup
+	vinstall ${FILESDIR}/polkit-agent 755 usr/libexec/freevoid
+	vinstall ${FILESDIR}/99-freevoid-gaming.conf 644 usr/lib/sysctl.d
+	vinstall ${FILESDIR}/greetd.toml 644 usr/share/freevoid
+}

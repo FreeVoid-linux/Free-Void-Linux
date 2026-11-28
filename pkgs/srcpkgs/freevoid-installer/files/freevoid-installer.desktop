@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install FreeVoid
+Comment=Install FreeVoid to this computer
+Exec=freevoid-installer
+Icon=freevoid-logo
+Terminal=false
+Categories=System;
