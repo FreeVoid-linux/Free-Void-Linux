@@ -24,6 +24,19 @@ fi
 KM=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d '"')
 [ -n "$KM" ] && { sed -i '/^#\?KEYMAP=/d' /etc/rc.conf; echo "KEYMAP=$KM" >> /etc/rc.conf; }
 
+# 4b. Hyprland keyboard layout = the layout chosen in the installer (Calamares writes it for X11)
+XKB=/etc/X11/xorg.conf.d/00-keyboard.conf
+if [ -f "$XKB" ]; then
+	L=$(sed -n 's/.*"XkbLayout" *"\([^"]*\)".*/\1/p' "$XKB" | head -1)
+	V=$(sed -n 's/.*"XkbVariant" *"\([^"]*\)".*/\1/p' "$XKB" | head -1)
+	if [ -n "$L" ]; then
+		for f in /etc/skel/.config/hypr/sources/input.lua /home/*/.config/hypr/sources/input.lua; do
+			[ -f "$f" ] || continue
+			sed -i "s|^\( *kb_layout = \)\"[^\"]*\"|\1\"$L\"|; s|^\( *kb_variant = \)\"[^\"]*\"|\1\"$V\"|" "$f"
+		done
+	fi
+fi
+
 # 5. the installer is not needed on the installed system
 #    (no -R: its dependencies include GRUB, which the bootloader step still needs)
 xbps-remove -y calamares freevoid-installer || true

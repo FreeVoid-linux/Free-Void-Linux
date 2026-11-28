@@ -1,7 +1,7 @@
 # Template file for 'freevoid-installer'
 pkgname=freevoid-installer
 version=1.0
-revision=4
+revision=5
 depends="calamares freevoid-system sudo"
 short_desc="FreeVoid graphical installer configuration (Calamares)"
 maintainer="FreeVoid <freevoid@localhost>"
