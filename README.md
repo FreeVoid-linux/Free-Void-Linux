@@ -18,11 +18,18 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 ## Trying it
 
-1. Download the ISO (see Releases) and write it to a USB stick (8 GB+), for example with
+1. Download all `FreeVoid-*.iso.part*` files and the `.sha256` file from **Releases**
+   (GitHub limits files to 2 GB, so the 6 GB ISO is split), then join and check them:
+   ```sh
+   cat FreeVoid-20261129-x86_64.iso.part* > FreeVoid-20261129-x86_64.iso
+   sha256sum -c FreeVoid-20261129-x86_64.iso.sha256
+   ```
+   On Windows: `copy /b FreeVoid-20261129-x86_64.iso.part1 + FreeVoid-20261129-x86_64.iso.part2 + FreeVoid-20261129-x86_64.iso.part3 + FreeVoid-20261129-x86_64.iso.part4 FreeVoid-20261129-x86_64.iso`
+2. Write the ISO to a USB stick (8 GB+), for example with
    [Ventoy](https://www.ventoy.net), Fedora Media Writer, or
    `sudo dd if=FreeVoid-*.iso of=/dev/sdX bs=4M status=progress oflag=sync`.
-2. Boot it (UEFI). It logs straight into Hyprland and opens the installer.
-3. Live session password (if ever asked): `freevoid`.
+3. Boot it (UEFI). It logs straight into Hyprland and opens the installer.
+4. Live session password (if ever asked): `freevoid`.
 
 > ⚠️ Early test release. Installing erases the disk you pick; try it in a VM or on a spare drive first.
 
