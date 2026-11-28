@@ -70,7 +70,6 @@
     "show-passive-items": true
   },
   "clock": {
-    "timezone": "Europe/Zurich",
     "format": "{:%a %d %b %Y | %H:%M}",
     "tooltip-format": "<big><tt><small>{calendar}</small></tt></big>\n<small>Left click: open selected calendar</small>",
     "on-click": "$HOME/.config/hypr/scripts/float_calendar.sh"
