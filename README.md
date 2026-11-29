@@ -40,6 +40,19 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 > ⚠️ Early test release. Installing erases the disk you pick; try it in a VM or on a spare drive first.
 
+### Updates
+
+On a FreeVoid 1.0 install, enable updates once, then use `freevoid-update`:
+
+```sh
+curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh
+freevoid-update
+```
+
+FreeVoid's own packages (zen kernel, Hyprland, Serpantinum, ...) come from the signed repo in the
+[`repo-current`](https://github.com/FreeVoid-linux/Free-Void-Linux/releases/tag/repo-current) release;
+everything else comes straight from Void Linux.
+
 ### Default shortcuts
 
 | Keys | Action |

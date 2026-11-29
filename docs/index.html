@@ -133,6 +133,15 @@ sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
   </section>
 
   <section>
+    <h2>Updates</h2>
+    <p class="sub">Installed FreeVoid from the 1.0 ISO? Run this <b>once</b> in a terminal (<kbd>Super</kbd> + <kbd>Enter</kbd>)
+      to turn on FreeVoid's update repository. It also adds Void's standard kernel as a backup.</p>
+<pre><button class="copy">Copy</button>curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh</pre>
+    <p class="sub" style="margin-top:12px">After that, update everything (system, kernel, apps and Flatpaks) any time with:</p>
+<pre><button class="copy">Copy</button>freevoid-update</pre>
+  </section>
+
+  <section>
     <h2>Shortcuts</h2>
     <table>
       <tr><td><kbd>Super</kbd> + <kbd>D</kbd></td><td>App launcher</td></tr>
