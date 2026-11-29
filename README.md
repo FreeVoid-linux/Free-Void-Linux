@@ -19,7 +19,7 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 ## Trying it
 
-Latest: **FreeVoid 1.1**. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+Latest: **FreeVoid 1.2**. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 **Download page: https://freevoid-linux.github.io/Free-Void-Linux/**
 
@@ -27,10 +27,10 @@ Latest: **FreeVoid 1.1**. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 1. Download all `FreeVoid-*.iso.part*` files and the `.sha256` file from **Releases**
    (GitHub limits files to 2 GB, so the 6 GB ISO is split), then join and check them:
    ```sh
-   cat FreeVoid-1.1-x86_64.iso.part* > FreeVoid-1.1-x86_64.iso
-   sha256sum -c FreeVoid-1.1-x86_64.iso.sha256
+   cat FreeVoid-1.2-x86_64.iso.part* > FreeVoid-1.2-x86_64.iso
+   sha256sum -c FreeVoid-1.2-x86_64.iso.sha256
    ```
-   On Windows: `copy /b FreeVoid-1.1-x86_64.iso.part1 + FreeVoid-1.1-x86_64.iso.part2 + FreeVoid-1.1-x86_64.iso.part3 + FreeVoid-1.1-x86_64.iso.part4 FreeVoid-1.1-x86_64.iso`
+   On Windows: `copy /b FreeVoid-1.2-x86_64.iso.part1 + FreeVoid-1.2-x86_64.iso.part2 + FreeVoid-1.2-x86_64.iso.part3 + FreeVoid-1.2-x86_64.iso.part4 FreeVoid-1.2-x86_64.iso`
 2. Write the ISO to a USB stick (8 GB+), for example with
    [Ventoy](https://www.ventoy.net), Fedora Media Writer, or
    `sudo dd if=FreeVoid-*.iso of=/dev/sdX bs=4M status=progress oflag=sync`.
@@ -44,11 +44,20 @@ Latest: **FreeVoid 1.1**. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ### Updates
 
-Update everything with `freevoid-update`. On a **1.0** install, enable updates once first:
+Keep FreeVoid up to date with one command (system, kernel, Hyprland, apps, Flatpaks):
 
 ```sh
-curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh
 freevoid-update
+```
+
+**Coming from 1.0 or 1.1?** Older installers never set up the NVIDIA driver, and 1.0 has updates off.
+Run once, then reboot:
+
+```sh
+curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh   # 1.0 only
+freevoid-update
+sudo freevoid-gpu-setup                 # NVIDIA cards: installs the right driver
+sudo xbps-reconfigure -f linux-zen      # builds it for the zen kernel
 ```
 
 FreeVoid's own packages (zen kernel, Hyprland, Serpantinum, ...) come from the signed repo in the

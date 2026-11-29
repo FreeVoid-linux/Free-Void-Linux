@@ -2,6 +2,30 @@
 
 All FreeVoid releases. Downloads: <https://freevoid-linux.github.io/Free-Void-Linux/>
 
+## 1.2 — 2026-11-29
+
+First release tested end to end on real hardware (Intel + RTX 3050 laptop).
+
+### Fixed
+- **The installer never installed the NVIDIA driver** (1.0, 1.1): it passed a wrong path to the
+  driver setup (`@@ROOT@@` instead of Calamares 3.3's `${ROOT}`), which silently did nothing.
+- **Black screen with only a cursor** on laptops whose screen is wired to the NVIDIA card (MUX in
+  dGPU mode): the live system now ships NVIDIA's GPU firmware and the NVK Vulkan driver.
+- Intel GPU firmware is included.
+
+### New
+- Installer log kept at `/var/log/Calamares.log`; NVIDIA setup refuses an invalid target.
+
+### Updating from 1.0 / 1.1
+1.0 only, once: `curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh`
+then (1.0 and 1.1):
+```sh
+freevoid-update
+sudo freevoid-gpu-setup
+sudo xbps-reconfigure -f linux-zen
+```
+and reboot.
+
 ## 1.1 — 2026-11-29
 
 ### Fixed
