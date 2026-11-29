@@ -19,6 +19,8 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 ## Trying it
 
+Latest: **FreeVoid 1.1**. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 **Download page: https://freevoid-linux.github.io/Free-Void-Linux/**
 
 
