@@ -4,6 +4,9 @@
 # Used by the installer (with --root /tmp/calamares-root) and usable on an installed system.
 ROOT=/; DRY=
 while [ $# -gt 0 ]; do case "$1" in --root) ROOT=$2; shift;; --dry-run) DRY=1;; esac; shift; done
+# refuse anything that isn't a real system root (e.g. an unexpanded installer placeholder)
+case "$ROOT" in /*) ;; *) echo "freevoid-gpu-setup: invalid --root '$ROOT'"; exit 1;; esac
+[ -d "$ROOT/usr/bin" ] || { echo "freevoid-gpu-setup: '$ROOT' is not a system root"; exit 1; }
 
 gpus=$(lspci -mm 2>/dev/null | grep -Ei '"(VGA compatible controller|3D controller|Display controller)"' | grep -i nvidia)
 if [ -z "$gpus" ]; then echo "freevoid-gpu-setup: no NVIDIA GPU found; open-source Mesa drivers are already installed."; exit 0; fi
