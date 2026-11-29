@@ -19,3 +19,10 @@ iso/logs/
 iso/test/
 *.iso
 *.xbps
+
+# local test VM (disk images, firmware vars, logs)
+vm/*
+!vm/try-freevoid.sh
+*.qcow2
+*.vdi
+*.fd

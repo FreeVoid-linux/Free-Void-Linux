@@ -2,7 +2,11 @@
 # FreeVoid package builder: ./build.sh pkg1 pkg2 ...   (builds in the given order)
 set -uo pipefail
 # be gentle with the desktop: lowest CPU and disk priority
-[ -z "${FV_NICED:-}" ] && exec env FV_NICED=1 nice -n 19 ionice -c 3 "$0" "$@"
+# hard caps via a user systemd scope (cgroups): heavy builds froze the desktop before
+if [ -z "${FV_NICED:-}" ]; then
+  exec systemd-run --user --scope --quiet -p CPUQuota=400% -p MemoryHigh=4G -p MemoryMax=5G -p IOWeight=10 \
+    env FV_NICED=1 nice -n 19 ionice -c 3 "$0" "$@"
+fi
 VP=~/FreeVoid/void-packages; PK=~/FreeVoid/pkgs
 export PATH=~/FreeVoid/tools/xbps-static/usr/bin:$PATH XBPS_ARCH=x86_64
 cd "$VP"

@@ -1,15 +1,17 @@
 # Template file for 'freevoid-hyprland-config'
 pkgname=freevoid-hyprland-config
-version=1.0
-revision=5
-short_desc="FreeVoid default Hyprland desktop (based on Hyprland-Simple-Setup by Firstp1ck)"
+version=2.0
+revision=3
+depends="serpantinum hyprland"
+short_desc="FreeVoid default desktop: Hyprland with the Serpantinum shell"
 maintainer="FreeVoid <freevoid@localhost>"
-license="GPL-3.0-only"
-homepage="https://github.com/Firstp1ck/Hyprland-Simple-Setup"
+license="AGPL-3.0-only, GPL-3.0-only"
+homepage="https://github.com/ilyamiro/serpantinum"
 
 do_install() {
 	# new users get the desktop config via /etc/skel
 	vmkdir etc/skel
 	cp -a ${FILESDIR}/skel/. ${DESTDIR}/etc/skel/
-	vlicense ${FILESDIR}/LICENSE.Hyprland-Simple-Setup
+	vlicense ${FILESDIR}/LICENSE.serpantinum
+	vlicense ${FILESDIR}/LICENSE.wallpapers-Hyprland-Simple-Setup
 }

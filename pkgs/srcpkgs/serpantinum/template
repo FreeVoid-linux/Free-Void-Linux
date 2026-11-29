@@ -1,0 +1,45 @@
+# Template file for 'serpantinum'
+pkgname=serpantinum
+version=2.5.4
+revision=3
+short_desc="Serpantinum: Quickshell-based desktop shell for Hyprland"
+maintainer="FreeVoid <freevoid@localhost>"
+license="AGPL-3.0-only"
+homepage="https://github.com/ilyamiro/serpantinum"
+distfiles="https://github.com/ilyamiro/serpantinum/archive/refs/tags/v${version}.tar.gz"
+checksum=14f22b7e3731abb495742cda930b508a8ebc52b4d4ea0452b2742ec7f2f6558a
+depends="quickshell qt6-multimedia qt6-wayland qt6ct matugen serpantinum-audio
+ kitty wl-clipboard cliphist jq ddcutil zbar tesseract-ocr tesseract-ocr-eng
+ bluez libspa-bluetooth NetworkManager pipewire wireplumber alsa-pipewire libpulseaudio
+ python3 ImageMagick file ffmpeg6 fastfetch grim slurp playerctl satty
+ xdg-desktop-portal-gtk power-profiles-daemon adwaita-icon-theme adw-gtk3
+ gpu-screen-recorder wf-recorder font-jetbrains-mono font-awesome6
+ xdg-user-dirs xdg-utils curl git unzip pciutils fontconfig xz"
+
+do_patch() {
+	# runit/elogind: no systemctl
+	sed -i 's/\["systemctl", "suspend"\]/["loginctl", "suspend"]/' src/quickshell/idle/Idle.qml
+	# FreeVoid packages Serpantinum: updates come through xbps, so skip the
+	# built-in updater (which runs the upstream installer), as upstream does on NixOS
+	sed -i 's/indexOf("nixos") !== -1) return;/indexOf("nixos") !== -1 || SystemInfo.osName.toLowerCase().indexOf("freevoid") !== -1) return;/' \
+		src/quickshell/singletons/system/Updater.qml
+	# FreeVoid live ISO: no full-screen welcome tour (it would cover the installer);
+	# installed systems still get it
+	sed -i 's|^check_status() {$|check_status() {\n    [ -e /etc/freevoid-live ] \&\& { echo "SKIP"; exit 0; }|' src/scripts/first_launch.sh
+}
+
+do_install() {
+	vmkdir usr/share/serpantinum
+	cp -r bin src ${DESTDIR}/usr/share/serpantinum/
+	# src/version.txt is a symlink to ../version.txt
+	vinstall version.txt 644 usr/share/serpantinum
+	chmod 755 ${DESTDIR}/usr/share/serpantinum/bin/*
+	find ${DESTDIR}/usr/share/serpantinum/src/scripts -type f -name '*.sh' -exec chmod 755 {} +
+	vmkdir usr/bin
+	ln -s ../share/serpantinum/bin/serpantinum ${DESTDIR}/usr/bin/serpantinum
+	ln -s ../share/serpantinum/bin/serpantinumd ${DESTDIR}/usr/bin/serpantinumd
+	# defaults new users get via the FreeVoid config package
+	vmkdir usr/share/serpantinum/defaults
+	cp -r config compositors ${DESTDIR}/usr/share/serpantinum/defaults/
+	vlicense LICENSE.md
+}

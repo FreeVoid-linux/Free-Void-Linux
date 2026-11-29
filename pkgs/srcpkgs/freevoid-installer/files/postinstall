@@ -30,7 +30,7 @@ if [ -f "$XKB" ]; then
 	L=$(sed -n 's/.*"XkbLayout" *"\([^"]*\)".*/\1/p' "$XKB" | head -1)
 	V=$(sed -n 's/.*"XkbVariant" *"\([^"]*\)".*/\1/p' "$XKB" | head -1)
 	if [ -n "$L" ]; then
-		for f in /etc/skel/.config/hypr/sources/input.lua /home/*/.config/hypr/sources/input.lua; do
+		for f in /etc/skel/.config/hypr/config/settings.lua /home/*/.config/hypr/config/settings.lua; do
 			[ -f "$f" ] || continue
 			sed -i "s|^\( *kb_layout = \)\"[^\"]*\"|\1\"$L\"|; s|^\( *kb_variant = \)\"[^\"]*\"|\1\"$V\"|" "$f"
 		done

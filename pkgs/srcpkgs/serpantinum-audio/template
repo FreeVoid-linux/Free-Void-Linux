@@ -1,0 +1,14 @@
+# Template file for 'serpantinum-audio'
+pkgname=serpantinum-audio
+version=0.4.0
+revision=1
+build_style=gnu-makefile
+make_install_args="PREFIX=/usr"
+hostmakedepends="pkg-config"
+makedepends="pipewire-devel"
+short_desc="Audio engine (EQ, visualizer) for the Serpantinum shell"
+maintainer="FreeVoid <freevoid@localhost>"
+license="AGPL-3.0-only"
+homepage="https://github.com/ilyamiro/serpantinum-audio"
+distfiles="https://github.com/ilyamiro/serpantinum-audio/archive/refs/tags/v${version}.tar.gz"
+checksum=25927346c01c3207cf3a486b42755b7b593f44d4c5f66d4b4aa7f72495489b43

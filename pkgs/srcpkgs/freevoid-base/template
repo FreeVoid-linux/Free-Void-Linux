@@ -1,21 +1,21 @@
 # Template file for 'freevoid-base'
 pkgname=freevoid-base
 version=1.0
-revision=2
+revision=3
 metapackage=yes
 short_desc="FreeVoid: minimal gaming-focused Void-based system with Hyprland"
 maintainer="FreeVoid <freevoid@localhost>"
 license="Public Domain"
 homepage="https://example.invalid/freevoid"
 depends="
- base-system base-files>=0.146_100 freevoid-system freevoid-hyprland-config
+ base-system base-files>=0.146_100 freevoid-system
  linux-zen linux-zen-headers linux-firmware dracut grub grub-x86_64-efi efibootmgr os-prober sudo
  void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree
  dbus elogind polkit NetworkManager bluez greetd tuigreet
  pipewire wireplumber alsa-pipewire
- hyprland hyprlock hypridle hyprpaper hyprpicker hyprshot hyprpolkitagent hyprland-guiutils
+ hyprland hyprpicker hyprshot hyprpolkitagent hyprland-guiutils serpantinum freevoid-hyprland-config
  xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs xorg-server-xwayland
- Waybar SwayNotificationCenter wofi cliphist wl-clipboard grim slurp brightnessctl playerctl libnotify
+ cliphist wl-clipboard grim slurp brightnessctl playerctl libnotify
  network-manager-applet blueman pavucontrol
  mesa-dri mesa-vulkan-radeon mesa-vulkan-intel vulkan-loader mesa-dri-32bit vulkan-loader-32bit
  kitty firefox vlc Thunar thunar-volman gvfs tumbler mousepad qalculate-gtk gnome-calendar

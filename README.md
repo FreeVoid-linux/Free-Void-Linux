@@ -8,7 +8,8 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 ## What you get
 
 - **Linux 7.3 zen kernel** (low-latency desktop/gaming tuning)
-- **Hyprland 0.57** with the Hyprland-Simple-Setup look (Waybar, wofi, swaync, hyprlock)
+- **Hyprland 0.57** with the **[Serpantinum](https://github.com/ilyamiro/serpantinum)** shell: bar, launcher,
+  notifications, lock screen, dock and colors generated from your wallpaper
 - **Gaming ready:** Steam, GameMode, MangoHud, Heroic Games Launcher, Sober + Voidstrap (Roblox)
 - **Apps:** Firefox, kitty, VLC, Thunar
 - **Automatic NVIDIA driver setup:** the installer detects your GPU and installs the right driver
@@ -29,6 +30,9 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
    [Ventoy](https://www.ventoy.net), Fedora Media Writer, or
    `sudo dd if=FreeVoid-*.iso of=/dev/sdX bs=4M status=progress oflag=sync`.
 3. Boot it (UEFI). It logs straight into Hyprland and opens the installer.
+   Trying it in a VM? Use **QEMU/KVM** (e.g. virt-manager or GNOME Boxes) with 3D acceleration
+   (virtio-gpu + OpenGL). **VirtualBox shows a black screen** after the boot menu: its 3D support
+   can't run Hyprland.
 4. Live session password (if ever asked): `freevoid`.
 
 > ⚠️ Early test release. Installing erases the disk you pick; try it in a VM or on a spare drive first.
@@ -37,10 +41,11 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 | Keys | Action |
 |---|---|
-| Super + Space | App menu |
-| Ctrl + Y | Terminal (kitty) |
-| Super + F | Firefox |
-| Super + E | File manager |
+| Super + D | App launcher |
+| Super + Enter | Terminal (kitty) |
+| Super + Q | Close window |
+| Super + H | Serpantinum settings |
+| Alt + Shift | Switch keyboard layout |
 
 ## Building it yourself
 
@@ -59,6 +64,7 @@ git -C void-mklive checkout $(cat iso/mklive-base-commit.txt) && git -C void-mkl
 cd pkgs && ./build.sh hyprutils hyprlang hyprwayland-scanner hyprland-protocols hyprwire glaze \
   aquamarine hyprcursor hyprgraphics hyprland hyprtoolkit hyprland-guiutils hyprlock hypridle \
   hyprpaper xdg-desktop-portal-hyprland hyprland-qt-support hyprpolkitagent hyprpicker hyprshot \
+  font-jetbrains-mono adw-gtk3 serpantinum-audio serpantinum \
   linux-zen calamares base-files freevoid-system freevoid-hyprland-config freevoid-installer freevoid-base
 
 # 3. ISO (needs root)
@@ -81,8 +87,10 @@ sudo ../iso/build-iso.sh
 
 - [Void Linux](https://voidlinux.org) and void-mklive (BSD-2-Clause)
 - [Hyprland](https://hyprland.org) and the hyprwm ecosystem (BSD-3-Clause / LGPL-3.0)
-- Desktop config based on [Hyprland-Simple-Setup](https://github.com/Firstp1ck/Hyprland-Simple-Setup) by Firstp1ck (GPL-3.0)
+- Desktop shell: [Serpantinum](https://github.com/ilyamiro/serpantinum) and serpantinum-audio by ilyamiro (AGPL-3.0)
+- Wallpapers from [Hyprland-Simple-Setup](https://github.com/Firstp1ck/Hyprland-Simple-Setup) by Firstp1ck (GPL-3.0)
+- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (OFL-1.1), [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) (LGPL-2.1)
 - [zen-kernel](https://github.com/zen-kernel/zen-kernel) (GPL-2.0)
 - [Calamares](https://calamares.io) (GPL-3.0), [Heroic](https://heroicgameslauncher.com), [Sober](https://sober.vinegarhq.org), [Voidstrap](https://github.com/KloBraticc/Voidstrap)
 
-FreeVoid's own scripts and configuration: GPL-3.0.
+FreeVoid's own scripts and configuration: GPL-3.0. Bundled third-party components keep their own licenses (see above).
