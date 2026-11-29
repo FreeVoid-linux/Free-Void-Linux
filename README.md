@@ -19,6 +19,9 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 ## Trying it
 
+**Download page: https://freevoid-linux.github.io/Free-Void-Linux/**
+
+
 1. Download all `FreeVoid-*.iso.part*` files and the `.sha256` file from **Releases**
    (GitHub limits files to 2 GB, so the 6 GB ISO is split), then join and check them:
    ```sh

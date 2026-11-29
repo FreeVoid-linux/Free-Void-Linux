@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeVoid — Download</title>
+<meta name="description" content="FreeVoid: a minimal, gaming-focused Linux distribution based on Void Linux, with the zen kernel and Hyprland.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #101217; --panel: #171a21; --line: #262a34; --text: #e7e9ee; --muted: #9aa1ae;
+    --orange: #ff6600; --blue: #1a7fd1; --ok: #3fb950;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: #5aa9ec; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { text-align: center; padding: 56px 0 28px; }
+  header img { width: 220px; max-width: 60%; }
+  h1 { font-size: 2.4rem; margin: 18px 0 6px; letter-spacing: .5px; }
+  .tag { color: var(--muted); font-size: 1.1rem; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+          padding: 4px 12px; font-size: .9rem; color: var(--muted); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+            padding: 24px 26px; margin: 22px 0; }
+  h2 { margin: 0 0 6px; font-size: 1.35rem; }
+  h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px;
+          border-radius: 50%; font-size: .95rem; color: #fff;
+          background: linear-gradient(180deg, var(--orange), var(--blue)); vertical-align: 2px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .files { display: grid; gap: 10px; }
+  .file { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+          border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #12151b; }
+  .file .name { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: .9rem; word-break: break-all; }
+  .file .size { color: var(--muted); font-size: .85rem; }
+  .btn { display: inline-block; white-space: nowrap; text-decoration: none; color: #fff; font-weight: 600;
+         padding: 9px 16px; border-radius: 8px; background: var(--orange); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.sec { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button { font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line);
+                 border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: #fff; border-color: var(--blue); background: #16304a; }
+  pre { position: relative; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 10px;
+        background: #0b0d11; border: 1px solid var(--line); font: .88rem/1.5 ui-monospace, "JetBrains Mono", monospace; }
+  .copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: .8rem; cursor: pointer;
+          color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+  .panel[hidden] { display: none; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .warn { border-left: 4px solid var(--orange); background: #1d1710; padding: 12px 16px; border-radius: 8px; margin-top: 14px; }
+  .hash { font-family: ui-monospace, monospace; font-size: .8rem; color: var(--muted); word-break: break-all; }
+  kbd { font-family: ui-monospace, monospace; font-size: .85rem; border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 0 6px; background: #12151b; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 26px 0 50px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="FreeVoid logo">
+    <h1>FreeVoid</h1>
+    <p class="tag">A minimal, gaming-focused Linux distribution based on Void Linux.</p>
+    <div class="chips">
+      <span class="chip">zen kernel 7.3</span><span class="chip">Hyprland 0.57</span>
+      <span class="chip">Serpantinum shell</span><span class="chip">Steam · Heroic · Sober</span>
+      <span class="chip">Auto NVIDIA setup</span><span class="chip">runit</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span>Download</h2>
+    <p class="sub">Version 1.0 (test build) · 6.2 GB · x86_64 · UEFI. GitHub limits files to 2 GB,
+      so the ISO comes in <b>4 parts</b>: download all of them into the same folder.</p>
+    <div class="files" id="files"></div>
+    <p class="hash">SHA-256 of the joined ISO: ed0e1a0c15d1c31bf3f55a72ab0667990f16bc58507909d15ce10e873d567988</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Join the parts into one ISO</h2>
+    <p class="sub">Open a terminal in the download folder and run:</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="linux">Linux / macOS</button>
+      <button role="tab" aria-selected="false" data-tab="windows">Windows</button>
+    </div>
+    <div class="panel" data-panel="linux">
+<pre><button class="copy">Copy</button>cat FreeVoid-20261129-x86_64.iso.part* &gt; FreeVoid-20261129-x86_64.iso
+sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
+      <p class="sub" style="margin-top:10px">The second line should print <b>OK</b>.</p>
+    </div>
+    <div class="panel" data-panel="windows" hidden>
+<pre><button class="copy">Copy</button>copy /b FreeVoid-20261129-x86_64.iso.part1 + FreeVoid-20261129-x86_64.iso.part2 + FreeVoid-20261129-x86_64.iso.part3 + FreeVoid-20261129-x86_64.iso.part4 FreeVoid-20261129-x86_64.iso</pre>
+      <p class="sub" style="margin-top:10px">Use <b>Command Prompt</b> (not PowerShell). To check the download:
+        <code>certutil -hashfile FreeVoid-20261129-x86_64.iso SHA256</code> should match the hash above.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Write it to a USB stick</h2>
+    <p class="sub">Use a USB stick of 8 GB or more. Everything on it will be erased.</p>
+    <ul>
+      <li><b>Easiest:</b> install <a href="https://www.ventoy.net">Ventoy</a> on the stick once, then just copy the ISO onto it.</li>
+      <li>Or use <a href="https://fedoraproject.org/workstation/download">Fedora Media Writer</a> (Linux/Windows/macOS)
+          or <a href="https://rufus.ie">Rufus</a> (Windows; choose <b>DD mode</b> if it asks).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Boot and install</h2>
+    <ul>
+      <li>Restart and open the boot menu (often <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>Esc</kbd>, or <kbd>F8</kbd> on ASUS), then pick the USB stick.
+          If it won't boot, turn off <b>Secure Boot</b> in the BIOS.</li>
+      <li>FreeVoid starts straight into the desktop and <b>the installer opens by itself</b>. Live password: <code>freevoid</code>.</li>
+      <li>Go through Location → Keyboard → Partitions → Users → Install, then reboot and remove the USB stick.</li>
+      <li>NVIDIA graphics card? The right driver is installed automatically during setup.</li>
+    </ul>
+    <div class="warn"><b>Heads up:</b> this is an early test build. <b>“Erase disk” wipes the whole drive you choose</b>.
+      Use a spare drive, or pick “Manual partitioning” to install next to another system.</div>
+    <p class="sub" style="margin-top:14px">Trying it in a virtual machine? Use QEMU/KVM, virt-manager or GNOME Boxes with 3D acceleration.
+      VirtualBox shows a black screen.</p>
+  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <table>
+      <tr><td><kbd>Super</kbd> + <kbd>D</kbd></td><td>App launcher</td></tr>
+      <tr><td><kbd>Super</kbd> + <kbd>Enter</kbd></td><td>Terminal</td></tr>
+      <tr><td><kbd>Super</kbd> + <kbd>Q</kbd></td><td>Close window</td></tr>
+      <tr><td><kbd>Super</kbd> + <kbd>H</kbd></td><td>Settings</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd></td><td>Switch keyboard layout</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <a href="https://github.com/FreeVoid-linux/Free-Void-Linux">Source code</a> ·
+    <a href="https://github.com/FreeVoid-linux/Free-Void-Linux/releases">All releases</a> ·
+    <a href="https://github.com/FreeVoid-linux/Free-Void-Linux/issues">Report a problem</a><br>
+    Built on Void Linux, Hyprland, Serpantinum and the zen kernel. See the README for credits.
+  </footer>
+</div>
+
+<script>
+  const base = "https://github.com/FreeVoid-linux/Free-Void-Linux/releases/download/v1.0/";
+  const files = [
+    ["FreeVoid-20261129-x86_64.iso.part1", "1.9 GB", "Part 1 of 4"],
+    ["FreeVoid-20261129-x86_64.iso.part2", "1.9 GB", "Part 2 of 4"],
+    ["FreeVoid-20261129-x86_64.iso.part3", "1.9 GB", "Part 3 of 4"],
+    ["FreeVoid-20261129-x86_64.iso.part4", "423 MB", "Part 4 of 4"],
+    ["FreeVoid-20261129-x86_64.iso.sha256", "1 KB", "Checksum"],
+  ];
+  document.getElementById("files").innerHTML = files.map(([name, size, label], i) => `
+    <div class="file">
+      <div><div class="name">${name}</div><div class="size">${label} · ${size}</div></div>
+      <a class="btn${i === 4 ? " sec" : ""}" href="${base}${name}" download>Download</a>
+    </div>`).join("");
+
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+  }));
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    const text = btn.parentElement.innerText.replace(/^Copy\s*/, "").trim();
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1500); });
+  }));
+</script>
+</body>
+</html>
