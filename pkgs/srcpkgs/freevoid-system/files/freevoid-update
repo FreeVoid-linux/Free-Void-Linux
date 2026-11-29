@@ -1,0 +1,10 @@
+#!/bin/sh
+# Update FreeVoid: system packages (FreeVoid + Void repos) and Flatpak apps.
+set -e
+echo "==> Updating the package manager itself"
+sudo xbps-install -Syu xbps
+echo "==> Updating system packages"
+sudo xbps-install -Su
+echo "==> Updating Flatpak apps (Heroic, Sober, Voidstrap, ...)"
+flatpak update -y
+echo "==> Done. If the kernel was updated, reboot to use it."

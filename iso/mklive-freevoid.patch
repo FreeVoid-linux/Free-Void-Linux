@@ -849,10 +849,10 @@ index 68d94b2..48f0e5f 100644
  # Enable sudo permission by default.
  if [ -f ${NEWROOT}/etc/sudoers ]; then
 diff --git a/dracut/vmklive/display-manager-autologin.sh b/dracut/vmklive/display-manager-autologin.sh
-index 9c86f33..31fe0bf 100644
+index 9c86f33..da609d3 100644
 --- a/dracut/vmklive/display-manager-autologin.sh
 +++ b/dracut/vmklive/display-manager-autologin.sh
-@@ -7,6 +7,27 @@ type getarg >/dev/null 2>&1 || . /lib/dracut-lib.sh
+@@ -7,6 +7,36 @@ type getarg >/dev/null 2>&1 || . /lib/dracut-lib.sh
  USERNAME=$(getarg live.user)
  [ -z "$USERNAME" ] && USERNAME=anon
  
@@ -867,7 +867,7 @@ index 9c86f33..31fe0bf 100644
 +vt = 7
 +
 +[default_session]
-+command = "dbus-run-session start-hyprland"
++command = "freevoid-session"
 +user = "$USERNAME"
 +_EOF
 +    # start greetd only once D-Bus is up (runit retries until then)
@@ -875,6 +875,15 @@ index 9c86f33..31fe0bf 100644
 +        sed -i '2i sv check dbus >/dev/null || exit 1' ${NEWROOT}/etc/sv/greetd/run
 +    fi
 +    echo live > ${NEWROOT}/etc/freevoid-live
++    # Serpantinum on the live medium: skip the full-screen welcome tour (it would cover
++    # the installer) and turn off idle dim/lock while installing. Installed systems keep both.
++    H=${NEWROOT}/home/$USERNAME
++    if [ -d "$H/.config/serpantinum" ]; then
++        mkdir -p "$H/.local/state/serpantinum"
++        touch "$H/.local/state/serpantinum/first_launch.done"
++        chroot ${NEWROOT} sh -c "f=/home/$USERNAME/.config/serpantinum/settings.json; jq '.idle.enabled=false' \$f > \$f.tmp && mv \$f.tmp \$f"
++        chroot ${NEWROOT} chown -R $USERNAME: /home/$USERNAME/.local /home/$USERNAME/.config/serpantinum
++    fi
 +fi
 +
  # Configure GDM autologin

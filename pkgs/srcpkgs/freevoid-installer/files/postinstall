@@ -48,6 +48,9 @@ if [ -f /etc/sv/greetd/run ] && ! grep -q "sv check dbus" /etc/sv/greetd/run; th
 	sed -i '2i sv check dbus >/dev/null || exit 1' /etc/sv/greetd/run
 fi
 
+# 6b. backup kernel from Void (always gets security fixes); needs internet, skipped if offline
+timeout 600 xbps-install -Sy linux || echo "freevoid: no internet, backup kernel skipped (install later with: sudo xbps-install linux)"
+
 # 7. rebuild initramfs + kernel hooks (dracut, dkms) for the installed hardware
 xbps-reconfigure -f linux-zen
 exit 0

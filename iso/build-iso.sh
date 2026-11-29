@@ -37,4 +37,4 @@ FREEVOID_ISO_EXTRA=$ISO/extra ./mklive.sh -a x86_64 -v linux-zen \
   -S "dbus polkitd NetworkManager bluetoothd greetd" \
   -I $ISO/include -x $ISO/postsetup.sh \
   -T "FreeVoid" -k us -l en_US.UTF-8 -s zstd \
-  -o $ISO/out/FreeVoid-$(date +%Y%m%d)-x86_64.iso
+  -o $ISO/out/FreeVoid-${FREEVOID_VERSION:-1.1}-x86_64.iso

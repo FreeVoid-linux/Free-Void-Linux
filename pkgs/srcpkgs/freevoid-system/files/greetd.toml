@@ -3,5 +3,5 @@
 vt = 7
 
 [default_session]
-command = "tuigreet --time --remember --remember-session --asterisks --greeting 'Welcome to FreeVoid' --cmd 'dbus-run-session start-hyprland'"
+command = "tuigreet --time --remember --remember-session --asterisks --greeting 'Welcome to FreeVoid' --cmd freevoid-session"
 user = "_greeter"

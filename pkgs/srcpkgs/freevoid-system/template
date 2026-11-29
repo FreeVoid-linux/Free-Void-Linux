@@ -1,7 +1,7 @@
 # Template file for 'freevoid-system'
 pkgname=freevoid-system
-version=1.0
-revision=1
+version=1.1
+revision=2
 depends="pciutils"
 short_desc="FreeVoid system integration: branding, GPU driver setup, gaming defaults"
 maintainer="FreeVoid <freevoid@localhost>"
@@ -17,4 +17,9 @@ do_install() {
 	vinstall ${FILESDIR}/polkit-agent 755 usr/libexec/freevoid
 	vinstall ${FILESDIR}/99-freevoid-gaming.conf 644 usr/lib/sysctl.d
 	vinstall ${FILESDIR}/greetd.toml 644 usr/share/freevoid
+	vbin ${FILESDIR}/freevoid-session
+	vbin ${FILESDIR}/freevoid-update
+	# updates: FreeVoid's signed package repo + its signing key
+	vinstall ${FILESDIR}/00-freevoid.conf 644 usr/share/xbps.d
+	vinstall ${FILESDIR}/freevoid-key.plist 644 var/db/xbps/keys "0f:f9:4b:18:5e:5b:eb:e6:26:db:2d:2e:98:f4:3a:e8.plist"
 }

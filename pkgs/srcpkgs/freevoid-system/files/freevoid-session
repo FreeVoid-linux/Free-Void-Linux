@@ -1,0 +1,37 @@
+#!/bin/sh
+# freevoid-session: start Hyprland on the right GPU(s).
+#
+# Problem: on hybrid laptops (Intel/AMD iGPU + NVIDIA), NVIDIA cards running the
+# open-source nouveau driver (e.g. on the live USB, before the NVIDIA driver is
+# installed) can't do 3D on recent cards, so Hyprland crashes if it renders there.
+# Fix: render on the iGPU and list the NVIDIA card second, so it is only used to
+# show the picture on screens wired to it (laptops with a MUX in dGPU mode).
+#   FV_SESSION_DRYRUN=1 freevoid-session   -> only print the decision
+#   FV_SESSION_ASSUME_NOUVEAU=1            -> pretend NVIDIA uses nouveau (testing)
+
+igpu=""; nvidia=""
+for c in /sys/class/drm/card[0-9]*; do
+	case "$(basename "$c")" in *-*) continue ;; esac
+	drv=$(basename "$(readlink -f "$c/device/driver")" 2>/dev/null)
+	dev="/dev/dri/$(basename "$c")"
+	case "$drv" in
+		i915|xe|amdgpu|radeon) [ -z "$igpu" ] && igpu="$dev" ;;
+		nouveau|nvidia) nvidia="$dev"; nvdrv="$drv" ;;
+	esac
+done
+[ -n "$FV_SESSION_ASSUME_NOUVEAU" ] && nvdrv=nouveau
+
+reason="default GPU selection"
+if [ -n "$nvidia" ] && [ "$nvdrv" = nouveau ] && [ -n "$igpu" ]; then
+	export AQ_DRM_DEVICES="$igpu:$nvidia"
+	reason="hybrid with nouveau: render on $igpu, $nvidia for its screens only"
+elif [ -n "$nvidia" ] && [ "$nvdrv" = nouveau ]; then
+	reason="NVIDIA with nouveau only (no iGPU): may need the NVIDIA driver (freevoid-gpu-setup)"
+fi
+
+if [ -n "$FV_SESSION_DRYRUN" ]; then
+	echo "igpu=${igpu:-none} nvidia=${nvidia:-none} (${nvdrv:-}) -> ${AQ_DRM_DEVICES:-<unset>} [$reason]"
+	exit 0
+fi
+logger -t freevoid-session "$reason" 2>/dev/null || true
+exec dbus-run-session start-hyprland "$@"

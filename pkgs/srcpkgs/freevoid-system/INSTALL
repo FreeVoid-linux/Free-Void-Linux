@@ -11,6 +11,10 @@ post)
 	if [ -d etc/greetd ] && ! grep -q "FreeVoid" etc/greetd/config.toml 2>/dev/null && [ ! -e etc/greetd/.freevoid-custom ]; then
 		cp usr/share/freevoid/greetd.toml etc/greetd/config.toml
 	fi
+	# 1.1: start Hyprland through the GPU-aware wrapper (fixes hybrid-GPU crashes)
+	if [ -f etc/greetd/config.toml ] && grep -q "FreeVoid" etc/greetd/config.toml; then
+		sed -i "s|--cmd 'dbus-run-session start-hyprland'|--cmd freevoid-session|" etc/greetd/config.toml
+	fi
 	# gamemode group for the GameMode daemon
 	getent group gamemode >/dev/null 2>&1 || groupadd -r gamemode 2>/dev/null || true
 	;;
