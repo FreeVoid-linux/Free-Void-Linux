@@ -39,6 +39,12 @@
          padding: 9px 16px; border-radius: 8px; background: var(--orange); }
   .btn:hover { filter: brightness(1.1); }
   .btn.sec { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .big { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
+         padding: 18px; font-size: 1.25rem; border-radius: 12px; margin: 6px 0 4px;
+         background: linear-gradient(90deg, var(--orange), #e0561f 45%, var(--blue)); }
+  .big small { font-weight: 400; opacity: .85; font-size: .95rem; }
+  details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
   .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
   .tabs button { font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line);
                  border-radius: 8px; padding: 6px 14px; cursor: pointer; }
@@ -74,33 +80,35 @@
 
   <section>
     <h2><span class="n">1</span>Download</h2>
-    <p class="sub">Version 1.0 (test build) · 6.2 GB · x86_64 · UEFI. GitHub limits files to 2 GB,
-      so the ISO comes in <b>4 parts</b>: download all of them into the same folder.</p>
-    <div class="files" id="files"></div>
-    <p class="hash">SHA-256 of the joined ISO: ed0e1a0c15d1c31bf3f55a72ab0667990f16bc58507909d15ce10e873d567988</p>
-  </section>
-
-  <section>
-    <h2><span class="n">2</span>Join the parts into one ISO</h2>
-    <p class="sub">Open a terminal in the download folder and run:</p>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="linux">Linux / macOS</button>
-      <button role="tab" aria-selected="false" data-tab="windows">Windows</button>
-    </div>
-    <div class="panel" data-panel="linux">
+    <p class="sub">Version 1.0 (test build) · x86_64 · UEFI</p>
+    <a class="btn big" href="https://drive.usercontent.google.com/download?id=1yGyLRAF9MFsWtdwViaXI-dsBT5qsRoBc&amp;export=download&amp;confirm=t" download>
+      Download FreeVoid <small>ISO · 6.2 GB</small></a>
+    <p class="hash">Hosted on Google Drive. SHA-256: ed0e1a0c15d1c31bf3f55a72ab0667990f16bc58507909d15ce10e873d567988</p>
+    <details>
+      <summary>Alternative: download from GitHub in 4 parts</summary>
+      <p class="sub" style="margin-top:10px">GitHub limits files to 2 GB, so this copy is split into 4 parts.
+        Download all of them into one folder, then join them (see below).</p>
+      <div class="files" id="files"></div>
+      <div style="margin-top:16px">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="linux">Linux / macOS</button>
+          <button role="tab" aria-selected="false" data-tab="windows">Windows</button>
+        </div>
+        <div class="panel" data-panel="linux">
 <pre><button class="copy">Copy</button>cat FreeVoid-20261129-x86_64.iso.part* &gt; FreeVoid-20261129-x86_64.iso
 sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
-      <p class="sub" style="margin-top:10px">The second line should print <b>OK</b>.</p>
-    </div>
-    <div class="panel" data-panel="windows" hidden>
+        </div>
+        <div class="panel" data-panel="windows" hidden>
 <pre><button class="copy">Copy</button>copy /b FreeVoid-20261129-x86_64.iso.part1 + FreeVoid-20261129-x86_64.iso.part2 + FreeVoid-20261129-x86_64.iso.part3 + FreeVoid-20261129-x86_64.iso.part4 FreeVoid-20261129-x86_64.iso</pre>
-      <p class="sub" style="margin-top:10px">Use <b>Command Prompt</b> (not PowerShell). To check the download:
-        <code>certutil -hashfile FreeVoid-20261129-x86_64.iso SHA256</code> should match the hash above.</p>
-    </div>
+          <p class="sub" style="margin-top:10px">Use <b>Command Prompt</b> (not PowerShell).</p>
+        </div>
+      </div>
+    </details>
   </section>
 
+
   <section>
-    <h2><span class="n">3</span>Write it to a USB stick</h2>
+    <h2><span class="n">2</span>Write it to a USB stick</h2>
     <p class="sub">Use a USB stick of 8 GB or more. Everything on it will be erased.</p>
     <ul>
       <li><b>Easiest:</b> install <a href="https://www.ventoy.net">Ventoy</a> on the stick once, then just copy the ISO onto it.</li>
@@ -110,7 +118,7 @@ sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
   </section>
 
   <section>
-    <h2><span class="n">4</span>Boot and install</h2>
+    <h2><span class="n">3</span>Boot and install</h2>
     <ul>
       <li>Restart and open the boot menu (often <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>Esc</kbd>, or <kbd>F8</kbd> on ASUS), then pick the USB stick.
           If it won't boot, turn off <b>Secure Boot</b> in the BIOS.</li>
