@@ -80,10 +80,10 @@
 
   <section>
     <h2><span class="n">1</span>Download</h2>
-    <p class="sub">Version 1.0 (test build) · x86_64 · UEFI</p>
-    <a class="btn big" href="https://drive.usercontent.google.com/download?id=1yGyLRAF9MFsWtdwViaXI-dsBT5qsRoBc&amp;export=download&amp;confirm=t" download>
+    <p class="sub">Version 1.1 (test build) · x86_64 · UEFI · <a href="https://github.com/FreeVoid-linux/Free-Void-Linux/releases/tag/v1.1">what's new</a></p>
+    <a class="btn big" href="https://drive.usercontent.google.com/download?id=1cRZ5KFy34h7TFq-Aio7Ul0NqV8QHrLnQ&amp;export=download&amp;confirm=t" download>
       Download FreeVoid <small>ISO · 6.2 GB</small></a>
-    <p class="hash">Hosted on Google Drive. SHA-256: ed0e1a0c15d1c31bf3f55a72ab0667990f16bc58507909d15ce10e873d567988</p>
+    <p class="hash">Hosted on Google Drive. SHA-256: 1222a61f12ebbe6408564c6f0c88a893d413a6f77278770452447866e8bc7cf6</p>
     <details>
       <summary>Alternative: download from GitHub in 4 parts</summary>
       <p class="sub" style="margin-top:10px">GitHub limits files to 2 GB, so this copy is split into 4 parts.
@@ -95,11 +95,11 @@
           <button role="tab" aria-selected="false" data-tab="windows">Windows</button>
         </div>
         <div class="panel" data-panel="linux">
-<pre><button class="copy">Copy</button>cat FreeVoid-20261129-x86_64.iso.part* &gt; FreeVoid-20261129-x86_64.iso
-sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
+<pre><button class="copy">Copy</button>cat FreeVoid-1.1-x86_64.iso.part* &gt; FreeVoid-1.1-x86_64.iso
+sha256sum -c FreeVoid-1.1-x86_64.iso.sha256</pre>
         </div>
         <div class="panel" data-panel="windows" hidden>
-<pre><button class="copy">Copy</button>copy /b FreeVoid-20261129-x86_64.iso.part1 + FreeVoid-20261129-x86_64.iso.part2 + FreeVoid-20261129-x86_64.iso.part3 + FreeVoid-20261129-x86_64.iso.part4 FreeVoid-20261129-x86_64.iso</pre>
+<pre><button class="copy">Copy</button>copy /b FreeVoid-1.1-x86_64.iso.part1 + FreeVoid-1.1-x86_64.iso.part2 + FreeVoid-1.1-x86_64.iso.part3 + FreeVoid-1.1-x86_64.iso.part4 FreeVoid-1.1-x86_64.iso</pre>
           <p class="sub" style="margin-top:10px">Use <b>Command Prompt</b> (not PowerShell).</p>
         </div>
       </div>
@@ -134,11 +134,12 @@ sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
 
   <section>
     <h2>Updates</h2>
-    <p class="sub">Installed FreeVoid from the 1.0 ISO? Run this <b>once</b> in a terminal (<kbd>Super</kbd> + <kbd>Enter</kbd>)
-      to turn on FreeVoid's update repository. It also adds Void's standard kernel as a backup.</p>
-<pre><button class="copy">Copy</button>curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh</pre>
-    <p class="sub" style="margin-top:12px">After that, update everything (system, kernel, apps and Flatpaks) any time with:</p>
+    <p class="sub">Update everything (system, kernel, apps and Flatpaks) with:</p>
 <pre><button class="copy">Copy</button>freevoid-update</pre>
+    <p class="sub" style="margin-top:12px">Installed from the <b>1.0</b> ISO? Run these once to turn on updates (also adds Void's
+      standard kernel as a backup) and get the 1.1 fixes, then reboot:</p>
+<pre><button class="copy">Copy</button>curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh
+freevoid-update</pre>
   </section>
 
   <section>
@@ -161,13 +162,13 @@ sha256sum -c FreeVoid-20261129-x86_64.iso.sha256</pre>
 </div>
 
 <script>
-  const base = "https://github.com/FreeVoid-linux/Free-Void-Linux/releases/download/v1.0/";
+  const base = "https://github.com/FreeVoid-linux/Free-Void-Linux/releases/download/v1.1/";
   const files = [
-    ["FreeVoid-20261129-x86_64.iso.part1", "1.9 GB", "Part 1 of 4"],
-    ["FreeVoid-20261129-x86_64.iso.part2", "1.9 GB", "Part 2 of 4"],
-    ["FreeVoid-20261129-x86_64.iso.part3", "1.9 GB", "Part 3 of 4"],
-    ["FreeVoid-20261129-x86_64.iso.part4", "423 MB", "Part 4 of 4"],
-    ["FreeVoid-20261129-x86_64.iso.sha256", "1 KB", "Checksum"],
+    ["FreeVoid-1.1-x86_64.iso.part1", "1.9 GB", "Part 1 of 4"],
+    ["FreeVoid-1.1-x86_64.iso.part2", "1.9 GB", "Part 2 of 4"],
+    ["FreeVoid-1.1-x86_64.iso.part3", "1.9 GB", "Part 3 of 4"],
+    ["FreeVoid-1.1-x86_64.iso.part4", "423 MB", "Part 4 of 4"],
+    ["FreeVoid-1.1-x86_64.iso.sha256", "1 KB", "Checksum"],
   ];
   document.getElementById("files").innerHTML = files.map(([name, size, label], i) => `
     <div class="file">

@@ -25,10 +25,10 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 1. Download all `FreeVoid-*.iso.part*` files and the `.sha256` file from **Releases**
    (GitHub limits files to 2 GB, so the 6 GB ISO is split), then join and check them:
    ```sh
-   cat FreeVoid-20261129-x86_64.iso.part* > FreeVoid-20261129-x86_64.iso
-   sha256sum -c FreeVoid-20261129-x86_64.iso.sha256
+   cat FreeVoid-1.1-x86_64.iso.part* > FreeVoid-1.1-x86_64.iso
+   sha256sum -c FreeVoid-1.1-x86_64.iso.sha256
    ```
-   On Windows: `copy /b FreeVoid-20261129-x86_64.iso.part1 + FreeVoid-20261129-x86_64.iso.part2 + FreeVoid-20261129-x86_64.iso.part3 + FreeVoid-20261129-x86_64.iso.part4 FreeVoid-20261129-x86_64.iso`
+   On Windows: `copy /b FreeVoid-1.1-x86_64.iso.part1 + FreeVoid-1.1-x86_64.iso.part2 + FreeVoid-1.1-x86_64.iso.part3 + FreeVoid-1.1-x86_64.iso.part4 FreeVoid-1.1-x86_64.iso`
 2. Write the ISO to a USB stick (8 GB+), for example with
    [Ventoy](https://www.ventoy.net), Fedora Media Writer, or
    `sudo dd if=FreeVoid-*.iso of=/dev/sdX bs=4M status=progress oflag=sync`.
@@ -42,7 +42,7 @@ with the **zen kernel** and a ready-to-use **Hyprland** desktop.
 
 ### Updates
 
-On a FreeVoid 1.0 install, enable updates once, then use `freevoid-update`:
+Update everything with `freevoid-update`. On a **1.0** install, enable updates once first:
 
 ```sh
 curl -fsSL https://freevoid-linux.github.io/Free-Void-Linux/enable-updates.sh | sudo sh
